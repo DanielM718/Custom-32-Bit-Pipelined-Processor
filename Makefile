@@ -1,31 +1,28 @@
 SIM := verilator
 
-VFLAG = --binary --timing --trace
+VFLAG := --binary --timing --trace
 
-TIME_SCALE = 1ns/1ps
-TOP_MODULE = tb_kogge_stone_adder
+TIME_SCALE := 1ns/1ps
+TOP_MODULE := tb_instruction_fetch
 
-TIME_SCALE_FLAG = --timescale $(TIME_SCALE)
-TOP_MODULE_FLAG = --top-module $(TOP_MODULE)
+TIME_SCALE_FLAG := --timescale $(TIME_SCALE)
+TOP_MODULE_FLAG := --top-module $(TOP_MODULE)
 
 
 WAVE := surfer
 
-TARGET_WAVE = dump.vcd
+TARGET_WAVE := dump.vcd
 
-RTL = $(wildcard rtl/*.sv)
-INSTRUCTION_SET = $(wildcard rtl/instructionSet/*.sv)
-BASIC = $(wildcard rtl/instructionSet/basic/*.sv)
-TB = $(wildcard tb/*.sv)
-TB_INSTRUCTION_SET = $(wildcard tb/instructionSet/*.sv)
+RTL := $(shell find rtl -type f -name "*.sv")
+TB := $(shell find tb -type f -name "*.sv")
 
 OBJ_DIR = obj_dir/
 EXE = $(OBJ_DIR)V$(TOP_MODULE)
 
 all: run
 
-run: $(RTL) $(INSTRUCTION_SET) $(BASIC) $(TB) $(TB_INSTRUCTION_SET)
-	$(SIM) $(VFLAG) $(TIME_SCALE_FLAG) $(TOP_MODULE_FLAG) $(RTL) $(INSTRUCTION_SET) $(BASIC) $(TB) $(TB_INSTRUCTION_SET)
+run: $(RTL) $(TB) 
+	$(SIM) $(VFLAG) $(TIME_SCALE_FLAG) $(TOP_MODULE_FLAG) $(RTL) $(TB) 
 
 sim: $(EXE)
 	./$(EXE)
@@ -34,8 +31,8 @@ wave: $(TARGET_WAVE)
 	$(WAVE) $(TARGET_WAVE)
 
 clean:
-	rm -r OBJ_DIR
-	rm dump.vcd
+	rm -rf $(OBJ_DIR)
+	rm -f $(TARGET_WAVE)
 
 
 
