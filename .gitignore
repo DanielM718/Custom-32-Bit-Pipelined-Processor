@@ -16,3 +16,6 @@ obj_dir/
 # ignore wave dump from testbenches and also old testbenches
 dump.vcd
 tb/Bad_TB
+
+#ignore bad testbenches
+tb/Bad_TB
